@@ -644,6 +644,10 @@ html.home-on #theme-btn{bottom:auto;top:62px;right:clamp(18px,4vw,56px);width:38
 #p-home .on .teacher{animation:hwalk 3s steps(2,jump-end) both!important;animation-delay:1.3s!important;--wob:3.5deg}
 @media(max-width:900px){#p-home .on .teacher{animation-delay:.35s!important}}
 @media (prefers-reduced-motion:reduce){#p-home .on .lay,#p-home .on .plain.lay,#p-home .on .tape,#p-home .on .teacher{animation:none!important}}
+@keyframes sheetin{0%{transform:translate(-10px,-26px) rotate(-1.6deg)}20%{transform:translate(4px,-12px) rotate(1deg)}40%{transform:translate(-3px,-3px) rotate(-.6deg)}60%{transform:translate(1px,2px) rotate(.3deg)}80%{transform:rotate(-.1deg)}100%{transform:none}}
+main.swap{animation:sheetin .72s steps(1,end) both}
+.panel.on .rv{animation-timing-function:steps(4,jump-end)!important}
+@media (prefers-reduced-motion:reduce){main.swap{animation:none}}
 </style>
 <script>
 /* theme: saved choice, else the device setting */
@@ -1129,7 +1133,7 @@ html.home-on #theme-btn{bottom:auto;top:62px;right:clamp(18px,4vw,56px);width:38
   function show(id,push){
     if(ids.indexOf(id)<0)id='home';
     $$('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+id)});
-    document.documentElement.classList.toggle('home-on',id==='home');if(id==='home'&&window.homeShow)requestAnimationFrame(window.homeShow);
+    document.documentElement.classList.toggle('home-on',id==='home');var mn=document.querySelector('main');if(mn){mn.classList.remove('swap');if(id!=='home'){void mn.offsetWidth;mn.classList.add('swap')}}if(id==='home'&&window.homeShow)requestAnimationFrame(window.homeShow);
     var navBtns=$$('.nav button');
     navBtns.forEach(function(b){b.toggleAttribute('aria-current',false);if(b.dataset.go===id)b.setAttribute('aria-current','page')});
     var cur=$('.nav button[aria-current]');
