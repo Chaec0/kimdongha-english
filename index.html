@@ -599,6 +599,12 @@ html.home-on #theme-btn{bottom:auto;top:62px;right:clamp(18px,4vw,56px);width:38
 }
 #p-home .board,#p-home .below,#p-home .top{z-index:3!important}
 #p-home .teacher{z-index:1!important}
+
+/* keep buttons and contact off the photo: stack them on the left */
+@media(min-width:901px){
+  #p-home .below{flex-direction:column;align-items:flex-start;gap:22px}
+  #p-home .foot{text-align:left;max-width:52%}
+}
 </style>
 <script>
 /* theme: saved choice, else the device setting */
