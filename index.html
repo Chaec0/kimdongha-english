@@ -639,9 +639,9 @@ html.home-on #theme-btn{bottom:auto;top:62px;right:clamp(18px,4vw,56px);width:38
   83.3%{transform:translate(calc(var(--dx,0px) * 0.05),calc(var(--dy,0px) * 0.05 + -6px)) rotate(calc(var(--rot,0deg) + var(--wob,6deg) * 0.54))}
   91.7%{transform:translate(calc(var(--dx,0px) * 0.02),calc(var(--dy,0px) * 0.02 + 0px)) rotate(calc(var(--rot,0deg) + var(--wob,6deg) * -0.50))}
   100.0%{transform:rotate(var(--rot,0deg))}}
-#p-home .on .lay,#p-home .on .tape{animation:hwalk 2.6s linear both!important;animation-delay:calc(var(--d,0) * 1.3s)!important}
-#p-home .on .plain.lay{animation:hreveal 1s cubic-bezier(.2,.7,.2,1) both!important;animation-delay:calc(var(--d,0) * 1.3s)!important}
-#p-home .on .teacher{animation:hwalk 3s linear both!important;animation-delay:1.3s!important;--wob:3.5deg}
+#p-home .on .lay,#p-home .on .tape{animation:hwalk 2.6s steps(2,jump-end) both!important;animation-delay:calc(var(--d,0) * 1.3s)!important}
+#p-home .on .plain.lay{animation:hreveal 1s steps(7,jump-end) both!important;animation-delay:calc(var(--d,0) * 1.3s)!important}
+#p-home .on .teacher{animation:hwalk 3s steps(2,jump-end) both!important;animation-delay:1.3s!important;--wob:3.5deg}
 @media(max-width:900px){#p-home .on .teacher{animation-delay:.35s!important}}
 @media (prefers-reduced-motion:reduce){#p-home .on .lay,#p-home .on .plain.lay,#p-home .on .tape,#p-home .on .teacher{animation:none!important}}
 </style>
